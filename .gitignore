@@ -240,4 +240,5 @@ ModelManifest.xml
 # FAKE - F# Make
 .fake/
 recognition-assets/
+tmp-assets/
 INFO/
