@@ -16,7 +16,10 @@ namespace MyScript.IInk.GetStarted
     public partial class MainWindow : Window
     {
         // Defines the type of content (possible values are: "Text Document", "Text", "Diagram", "Math", "Drawing" and "Raw Content")
-        private const string PART_TYPE = "Text Document";
+        private const string PART_TYPE = "Raw Content";
+
+        // Defines the configuration profile of the part, including its recognition language (see the "configurations" folder)
+        private const string CONFIGURATION_PROFILE = "multiple_languages";
 
         private Engine _engine;
         private Editor _editor => UcEditor.Editor;
@@ -131,6 +134,16 @@ namespace MyScript.IInk.GetStarted
                 var packageName = MakeUntitledFilename();
                 var package = _engine.CreatePackage(packageName);
                 var part = package.CreatePart(PART_TYPE);
+
+                // Store the configuration profile in the part metadata, so the part can be reopened with it
+                var metadata = part.Metadata;
+                metadata.SetString("configuration-profile", CONFIGURATION_PROFILE);
+                part.Metadata = metadata;
+
+                // Configure the editor with the configuration profile before setting the part
+                var profilePath = Path.Combine("configurations", PART_TYPE, CONFIGURATION_PROFILE + ".json");
+                _editor.Configuration.Inject(File.ReadAllText(profilePath));
+
                 _editor.Part = part;
                 Type.Text = "Type: " + PART_TYPE;
             }
