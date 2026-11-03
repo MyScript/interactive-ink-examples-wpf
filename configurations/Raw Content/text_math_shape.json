@@ -23,7 +23,7 @@
       "snap-axis": [ ]
     },
     "eraser": {
-      "erase-precisely": false,
+      "erase-policy": "content",
       "dynamic-radius": true
     },
     "auto-connection": false,

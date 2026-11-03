@@ -17,7 +17,7 @@
       "auto-classified": [ ]
     },
     "eraser": {
-      "erase-precisely": true,
+      "erase-policy": "precise",
       "dynamic-radius": true
     },
     "auto-connection": false,

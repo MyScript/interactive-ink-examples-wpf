@@ -31,7 +31,7 @@
       "snap-axis": [ "triangle", "rectangle", "rhombus", "parallelogram", "ellipse" ]
     },
     "eraser": {
-      "erase-precisely": false,
+      "erase-policy": "content",
       "dynamic-radius": true
     },
     "auto-connection": true,
