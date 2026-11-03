@@ -33,7 +33,7 @@
           </Button.Content>
         </Button>
 
-        <TextBlock Text="Choose type of content" FontSize="18" Grid.Row="1"></TextBlock>
+        <TextBlock Text="Choose language" FontSize="18" Grid.Row="1"></TextBlock>
 
         <Grid Grid.Row="2" Margin="10" >
           <Grid.ColumnDefinitions>

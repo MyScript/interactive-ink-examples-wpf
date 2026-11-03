@@ -22,6 +22,14 @@ namespace MyScript.IInk.Demo
     {
         private const string _configurationDirectory = "configurations";
         private const string _defaultConfiguration   = "interactivity.json";
+        private const string _newPartType            = "Raw Content";
+
+        // Languages proposed for text recognition when creating a new part: label, language, configuration profile
+        private static readonly Tuple<string, string, string>[] _newPartLanguages =
+        {
+            Tuple.Create("Latin",   "mul_Latn", "multiple_languages"),
+            Tuple.Create("Chinese", "zh",       "chinese_languages")
+        };
 
         private Engine _engine;
         private Editor _editor => UcEditor.Editor;
@@ -201,7 +209,7 @@ namespace MyScript.IInk.Demo
                             // Select new part
                             newPart = part.Package.GetPart(index);
                             SetPart(newPart);
-                            Type.Text = _packageName + " - " + newPart.Type;
+                            Type.Text = MakePartTitle(newPart);
                             part.Dispose();
                             break;
                         }
@@ -218,7 +226,7 @@ namespace MyScript.IInk.Demo
                     {
                         // Restore current part if none can be set
                         SetPart(part);
-                        Type.Text = _packageName + " - " + part.Type;
+                        Type.Text = MakePartTitle(part);
                     }
 
                     // Reset viewing parameters
@@ -251,7 +259,7 @@ namespace MyScript.IInk.Demo
                             // Select new part
                             newPart = part.Package.GetPart(index);
                             SetPart(newPart);
-                            Type.Text = _packageName + " - " + newPart.Type;
+                            Type.Text = MakePartTitle(newPart);
                             part.Dispose();
                             break;
                         }
@@ -268,7 +276,7 @@ namespace MyScript.IInk.Demo
                     {
                         // Restore current part if none can be set
                         SetPart(part);
-                        Type.Text = _packageName + " - " + part.Type;
+                        Type.Text = MakePartTitle(part);
                     }
 
                     // Reset viewing parameters
@@ -302,32 +310,32 @@ namespace MyScript.IInk.Demo
             Type.Text = "";
         }
 
-        Tuple<string, string> SplitPartTypeAndProfile(string partTypeWithProfile)
+        private string MakePartTitle(ContentPart part)
         {
-            var profileStart = partTypeWithProfile.LastIndexOf("(");
-            string partType;
-            string profile;
+            var title = _packageName + " - " + part.Type;
 
-            if (profileStart < 0)
+            try
             {
-                partType = partTypeWithProfile;
-                profile = string.Empty;
+                var lang = part.Language;
+                if (!String.IsNullOrEmpty(lang))
+                    title += " (" + lang + ")";
             }
-            else
+            catch
             {
-                partType = partTypeWithProfile.Substring(0, profileStart);
-                profile = partTypeWithProfile.Substring(profileStart + 1, partTypeWithProfile.Length - profileStart - 2);
+                // part type without text recognition (e.g. Math, Drawing)
             }
 
-            return new Tuple<string, string>(partType.Trim(), profile.Trim());
+            return title;
         }
 
-        private void TypeOfContentDialog_AddNewPart(string newPartType, bool newPackage)
+        private void TypeOfContentDialog_AddNewPart(string languageChoice, bool newPackage)
         {
-            (var partType, var profile) = SplitPartTypeAndProfile(newPartType);
+            var language = _newPartLanguages.FirstOrDefault(l => MakeLanguageChoice(l) == languageChoice);
 
-            if (String.IsNullOrEmpty(partType))
+            if (language == null)
                 return;
+
+            var profile = language.Item3;
 
             ResetSelection();
 
@@ -340,18 +348,19 @@ namespace MyScript.IInk.Demo
                 {
                     SetPart(null);
 
-                    var part = package.CreatePart(partType);
+                    var part = package.CreatePart(_newPartType);
 
+                    // the configuration profile defines the recognition language, stored by the part when it is first set to the Editor
                     SetConfigurationProfile(part, profile);
                     SetPart(part);
-                    Type.Text = _packageName + " - " + part.Type;
+                    Type.Text = MakePartTitle(part);
 
                     previousPart.Dispose();
                 }
                 catch (Exception ex)
                 {
                     SetPart(previousPart);
-                    Type.Text = _packageName + " - " + _editor.Part.Type;
+                    Type.Text = MakePartTitle(_editor.Part);
                     MessageBox.Show(ex.ToString(), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
@@ -366,13 +375,14 @@ namespace MyScript.IInk.Demo
                     // Create package and part
                     var packageName = MakeUntitledFilename();
                     var package = _engine.CreatePackage(packageName);
-                    var part = package.CreatePart(partType);
+                    var part = package.CreatePart(_newPartType);
 
+                    // the configuration profile defines the recognition language, stored by the part when it is first set to the Editor
                     SetConfigurationProfile(part, profile);
                     SetPart(part);
 
                     _packageName = System.IO.Path.GetFileName(packageName);
-                    Type.Text = _packageName + " - " + part.Type;
+                    Type.Text = MakePartTitle(part);
                 }
                 catch (Exception ex)
                 {
@@ -455,7 +465,7 @@ namespace MyScript.IInk.Demo
 
                     // Update internals
                     _packageName = fileName;
-                    Type.Text = _packageName + " - " + part.Type;
+                    Type.Text = MakePartTitle(part);
                 }
                 catch (Exception ex)
                 {
@@ -514,7 +524,7 @@ namespace MyScript.IInk.Demo
                     var part = package.GetPart(0);
                     SetPart(part);
                     _packageName = fileName;
-                    Type.Text = _packageName + " - " + part.Type;
+                    Type.Text = MakePartTitle(part);
                 }
                 catch (Exception ex)
                 {
@@ -579,46 +589,25 @@ namespace MyScript.IInk.Demo
             _editor.Part = part;
         }
 
-        string[] GetSupportedPartTypesAndProfile()
+        private static string MakeLanguageChoice(Tuple<string, string, string> language)
         {
-            List<string> choices = new List<string>();
+            return language.Item1 + " (" + language.Item2 + ")";
+        }
 
-            foreach (var partType in _engine.SupportedPartTypes)
-            {
-                // Part with default configuration
-                choices.Add(partType);
-
-                // Check the configurations listed in "configurations/" directory for this part type
-                var directoryPath = Path.Combine(_configurationDirectory, partType);
-                if (Directory.Exists(directoryPath))
-                {
-                    var fileList = Directory.GetFiles(directoryPath, "*.json", SearchOption.TopDirectoryOnly);
-                    foreach (var file in fileList)
-                    {
-                        var filename = Path.GetFileNameWithoutExtension(file);
-                        choices.Add(partType + " (" + filename + ")");
-                    }
-                }
-            }
-
-            return choices.ToArray();
+        private string[] GetNewPartLanguageChoices()
+        {
+            return _newPartLanguages.Select(MakeLanguageChoice).ToArray();
         }
 
         private void NewFile()
         {
-            var supportedPartTypes = GetSupportedPartTypesAndProfile();
-            if (supportedPartTypes.Length > 0)
-            {
-                bool cancelable = _editor.Part != null;
-                TypeOfContentDialog.ShowHandlerDialog(supportedPartTypes, true, cancelable);
-            }
+            bool cancelable = _editor.Part != null;
+            TypeOfContentDialog.ShowHandlerDialog(GetNewPartLanguageChoices(), true, cancelable);
         }
 
         private void NewPart()
         {
-            var supportedPartTypes = GetSupportedPartTypesAndProfile();
-            if (supportedPartTypes.Length > 0)
-                TypeOfContentDialog.ShowHandlerDialog(supportedPartTypes, false, true);
+            TypeOfContentDialog.ShowHandlerDialog(GetNewPartLanguageChoices(), false, true);
         }
 
         private string MakeUntitledFilename()
