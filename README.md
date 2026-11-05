@@ -12,7 +12,7 @@ The repository content targets WPF platform.
 
 1. Clone the examples repository `git clone https://github.com/MyScript/interactive-ink-examples-wpf.git`
 
-2. Claim a certificate to receive the free license to start develop your application by following the first steps of [Getting Started](https://developer.myscript.com/getting-started)
+2. Claim a certificate to receive the free license to start develop your application by following the first steps of [Getting Started](https://developer.myscript.com/#getting-started)
 
 3. Copy this certificate to `GetStarted\MyCertificate.cs` and `Demo\MyCertificate.cs`
 
@@ -20,17 +20,17 @@ The repository content targets WPF platform.
 
 ## Building your own integration
 
-In your application add the dependency to `MyScript.InteractiveInk.Wpf` nuget. Also copy `UIReferenceImplementation` directory into your project. More details available in the [developer guide](https://developer.myscript.com/docs/interactive-ink/1.0/windows/).
+In your application add the dependency to `MyScript.InteractiveInk.Wpf` nuget. Also copy `UIReferenceImplementation` directory into your project. More details available in the [developer guide](https://developer.myscript.com/docs/sdk/latest/csharp/getting-started/setup/).
 
 ## Documentation
 
-A complete guide is available on [MyScript Developer website](https://developer.myscript.com/docs/interactive-ink/latest/windows/).
+A complete guide is available on [MyScript Developer website](https://developer.myscript.com/docs/sdk/latest/csharp/getting-started/setup/).
 
 The API Reference is available in Visual Studio as soon as the Nugets packages are downloaded.
 
 ## Getting support
 
-You can get some support from the dedicated section on [MyScript Developer website](https://devportal.corp.myscript.com/support/).
+You can get some support from the dedicated section on [MyScript Developer website](https://developer.myscript.com/support/).
 
 ## Sharing your feedback ?
 
