@@ -2,7 +2,7 @@ Set-PSDebug -Trace 1
 $shell_app=new-object -com shell.application
 $destination = $shell_app.namespace("$PSScriptRoot")
 
-$baseUrl = "https://download.myscript.com/iink/recognitionAssets_iink_4.5"
+$baseUrl = "https://download.myscript.com/iink/recognitionAssets_iink_4.6"
 $zipNames = @(
   "myscript-iink-recognition-math.zip",
   "myscript-iink-recognition-math2.zip",
