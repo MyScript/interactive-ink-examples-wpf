@@ -73,6 +73,10 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="..\configurations\**\*.json">
+      <Link>configurations\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="..\recognition-assets\conf\diagram.conf">
       <Link>conf\diagram.conf</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -101,6 +105,18 @@
       <Link>conf\math2.conf</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="..\recognition-assets\conf\zh.conf">
+      <Link>conf\zh.conf</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\recognition-assets\conf\zh_Hans.conf">
+      <Link>conf\zh_Hans.conf</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\recognition-assets\conf\zh_Hant.conf">
+      <Link>conf\zh_Hant.conf</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="..\recognition-assets\resources\analyzer\ank-diagram.res">
       <Link>resources\analyzer\ank-diagram.res</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -125,6 +141,18 @@
       <Link>resources\handwriting_recognition\mul_Latn-text.res</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="..\recognition-assets\resources\handwriting_recognition\zh-text.res">
+      <Link>resources\handwriting_recognition\zh-text.res</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\recognition-assets\resources\handwriting_recognition\zh_Hans-text.res">
+      <Link>resources\handwriting_recognition\zh_Hans-text.res</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\recognition-assets\resources\handwriting_recognition\zh_Hant-text.res">
+      <Link>resources\handwriting_recognition\zh_Hant-text.res</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="..\recognition-assets\resources\math\math-ak.res">
       <Link>resources\math\math-ak.res</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -135,6 +163,10 @@
     </Content>
     <Content Include="..\recognition-assets\resources\math\math-sr.res">
       <Link>resources\math\math-sr.res</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\recognition-assets\resources\math\math-zh.res">
+      <Link>resources\math\math-zh.res</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="..\recognition-assets\resources\shape\shk-diagram.res">
