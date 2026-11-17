@@ -19,7 +19,7 @@ namespace MyScript.IInk.GetStarted
         private const string PART_TYPE = "Raw Content";
 
         // Defines the configuration profile of the part, including its recognition language (see the "configurations" folder)
-        private const string CONFIGURATION_PROFILE = "multiple_languages";
+        private const string CONFIGURATION_PROFILE = "latin_languages";
 
         private Engine _engine;
         private Editor _editor => UcEditor.Editor;

@@ -27,7 +27,7 @@ namespace MyScript.IInk.Demo
         // Languages proposed for text recognition when creating a new part: label, language, configuration profile
         private static readonly Tuple<string, string, string>[] _newPartLanguages =
         {
-            Tuple.Create("Latin",   "mul_Latn", "multiple_languages"),
+            Tuple.Create("Latin",   "mul_Latn", "latin_languages"),
             Tuple.Create("Chinese", "zh",       "chinese_languages")
         };
 

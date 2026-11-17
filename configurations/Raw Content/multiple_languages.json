@@ -49,16 +49,15 @@
     "convert-on-double-tap": true
   },
   "math": {
-    "solver": {
-      "type": "symbolic",
-      "options": "algebraic",
-      "numerical-computation": [ "at-right-of-equal-sign", "at-question-mark" ],
-      "enable-syntactic-correction": false,
-      "display-implicit-multiply": false,
-      "auto-variable-management": {
-        "enable": true,
-        "scoping-policy": "closest"
+      "solver": {
+          "options": "algebraic",
+          "numerical-computation": [ "at-right-of-equal-sign", "at-question-mark" ],
+          "enable-syntactic-correction": false,
+          "display-implicit-multiply": false,
+          "auto-variable-management": {
+              "enable": true,
+              "scoping-policy": "closest"
+          }
       }
-    }
   }
 }
